@@ -1,0 +1,85 @@
+# LeadFlow — Build Walkthrough
+
+## Overview
+Portfolio-quality Micro CRM for Freelancers with **"Calm Luxury Dark"** aesthetic. Features animated orbs, mint/amber accents, glassmorphism, and physics-based micro-interactions.
+
+**Stack:** Next.js 15 + TypeScript, Tailwind CSS v4, Framer Motion, Recharts, Zustand, Lucide Icons  
+**Dev Server:** `cd d:\Protfolio\leadflow && npm run dev` → http://localhost:3000
+
+---
+
+## Core Pages
+
+### Dashboard (`/dashboard`)
+````carousel
+![Dashboard — metric cards with count-up animation, revenue chart, lead donut](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/dashboard_initial_load_1772185562596.png)
+<!-- slide -->
+![Dashboard — activity timeline with staggered entrance animations](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/dashboard_activity_feed_1772185574442.png)
+````
+
+### Leads (`/leads`) — Kanban + Table
+````carousel
+![Kanban board with 4 status columns and draggable lead cards](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/leads_board_view_1772185642139.png)
+<!-- slide -->
+![Table view with avatars, status badges, and sortable columns](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/leads_table_view_1772185663184.png)
+<!-- slide -->
+![Add Lead slide-in panel with frosted glass backdrop](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/add_lead_panel_1772185682565.png)
+````
+
+### Projects (`/projects`)
+````carousel
+![Project grid with accent bars and animated progress](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/projects_page_initial_1772185712132.png)
+<!-- slide -->
+![Project detail panel with interactive task checklist](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/project_detail_panel_1772185725270.png)
+````
+
+---
+
+## Enhancement Features Added
+
+### 1. Command Palette (`⌘K` / `Ctrl+K`)
+Navigate anywhere, search leads, and trigger actions from a spotlight-style overlay.
+
+````carousel
+![Command Palette with navigation and actions](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/command_palette_open_1772194990067.png)
+<!-- slide -->
+![Search results for "Sarah" showing Sarah Chen lead](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/command_palette_results_1772195026215.png)
+````
+
+### 2. Search & Filter on Leads
+Real-time search by name/company/email, status filter, sort by value or date.
+
+![Search for "Bloom" filters to Priya Nair from Bloom Co](C:/Users/Lenovo/.gemini/antigravity/brain/cab40ed6-612f-40c5-a7a2-2602432dfd15/leads_filtered_bloom_1772195113660.png)
+
+### 3. Toast Notifications
+Auto-dismiss notifications with progress bar — fires on lead creation and drag-and-drop moves.
+
+### 4. Loading Skeletons
+Shimmer-animated placeholders for metric cards, charts, kanban cards, table rows, and project cards.
+
+### 5. Page Transitions
+Blur + fade + Y-translate animation between all routes using `AnimatePresence`.
+
+---
+
+## Files Summary
+
+| Category | Files |
+|---|---|
+| **Design System** | [globals.css](file:///d:/Protfolio/leadflow/src/app/globals.css) |
+| **Data & State** | [data.ts](file:///d:/Protfolio/leadflow/src/lib/data.ts), [store/index.ts](file:///d:/Protfolio/leadflow/src/store/index.ts) |
+| **Layout** | [Sidebar](file:///d:/Protfolio/leadflow/src/components/layout/Sidebar.tsx), [AppLayout](file:///d:/Protfolio/leadflow/src/components/layout/AppLayout.tsx), [ClientProviders](file:///d:/Protfolio/leadflow/src/components/providers/ClientProviders.tsx) |
+| **UI Components** | [Button](file:///d:/Protfolio/leadflow/src/components/ui/Button.tsx), [Card](file:///d:/Protfolio/leadflow/src/components/ui/Card.tsx), [Badge](file:///d:/Protfolio/leadflow/src/components/ui/Badge.tsx), [Input](file:///d:/Protfolio/leadflow/src/components/ui/Input.tsx), [Avatar](file:///d:/Protfolio/leadflow/src/components/ui/Avatar.tsx) |
+| **Enhancements** | [CommandPalette](file:///d:/Protfolio/leadflow/src/components/ui/CommandPalette.tsx), [Toast](file:///d:/Protfolio/leadflow/src/components/ui/Toast.tsx), [Skeleton](file:///d:/Protfolio/leadflow/src/components/ui/Skeleton.tsx), [PageTransition](file:///d:/Protfolio/leadflow/src/components/ui/PageTransition.tsx) |
+| **Dashboard** | [MetricCards](file:///d:/Protfolio/leadflow/src/components/dashboard/MetricCards.tsx), [RevenueChart](file:///d:/Protfolio/leadflow/src/components/dashboard/RevenueChart.tsx), [LeadDonut](file:///d:/Protfolio/leadflow/src/components/dashboard/LeadDonut.tsx), [ActivityFeed](file:///d:/Protfolio/leadflow/src/components/dashboard/ActivityFeed.tsx) |
+| **Leads** | [KanbanBoard](file:///d:/Protfolio/leadflow/src/components/leads/KanbanBoard.tsx), [LeadTable](file:///d:/Protfolio/leadflow/src/components/leads/LeadTable.tsx), [AddLeadSheet](file:///d:/Protfolio/leadflow/src/components/leads/AddLeadSheet.tsx) |
+| **Projects** | [ProjectCard](file:///d:/Protfolio/leadflow/src/components/projects/ProjectCard.tsx), [ProjectDetail](file:///d:/Protfolio/leadflow/src/components/projects/ProjectDetail.tsx) |
+| **Pages** | [/](file:///d:/Protfolio/leadflow/src/app/page.tsx), [/dashboard](file:///d:/Protfolio/leadflow/src/app/dashboard/page.tsx), [/leads](file:///d:/Protfolio/leadflow/src/app/leads/page.tsx), [/projects](file:///d:/Protfolio/leadflow/src/app/projects/page.tsx), [/settings](file:///d:/Protfolio/leadflow/src/app/settings/page.tsx) |
+
+## Verification
+- ✅ All 5 original pages rendering correctly
+- ✅ Command palette (⌘K) — navigation, lead search, actions
+- ✅ Toast notifications — auto-dismiss with progress bar
+- ✅ Search & filter — real-time filtering across kanban and table views
+- ✅ Loading skeletons — shimmer animations ready for use
+- ✅ Mobile responsive — sidebar collapses to bottom nav on <768px
